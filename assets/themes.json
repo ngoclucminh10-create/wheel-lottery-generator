@@ -1,0 +1,146 @@
+[
+    {
+        "id": "classic",
+        "name": "经典红黄",
+        "description": "传统转盘的经典配色",
+        "backgroundColor": "#2c3e50",
+        "textColor": "#ffffff",
+        "pointerColor": "#e74c3c",
+        "colors": [
+            "#FF6B6B",
+            "#4ECDC4",
+            "#45B7D1",
+            "#96CEB4",
+            "#FFEAA7",
+            "#DDA0DD",
+            "#98D8C8",
+            "#FFB6C1"
+        ]
+    },
+    {
+        "id": "minimal",
+        "name": "冷淡极简",
+        "description": "简约现代的黑白灰配色",
+        "backgroundColor": "#34495e",
+        "textColor": "#ffffff",
+        "pointerColor": "#95a5a6",
+        "colors": [
+            "#34495e",
+            "#7f8c8d",
+            "#95a5a6",
+            "#bdc3c7",
+            "#ecf0f1",
+            "#2c3e50",
+            "#16a085",
+            "#27ae60"
+        ]
+    },
+    {
+        "id": "neon",
+        "name": "赛博霓虹",
+        "description": "充满未来感的霓虹色彩",
+        "backgroundColor": "#0a0e27",
+        "textColor": "#ffffff",
+        "pointerColor": "#ff006e",
+        "colors": [
+            "#ff006e",
+            "#fb5607",
+            "#ffbe0b",
+            "#8338ec",
+            "#3a86ff",
+            "#06ffa5",
+            "#ff4365",
+            "#00d9ff"
+        ]
+    },
+    {
+        "id": "pastel",
+        "name": "马卡龙",
+        "description": "温柔的马卡龙色系",
+        "backgroundColor": "#f8f9fa",
+        "textColor": "#495057",
+        "pointerColor": "#e91e63",
+        "colors": [
+            "#ffc2d1",
+            "#ffb3c1",
+            "#ff8fab",
+            "#fb6f92",
+            "#ff4d6d",
+            "#c9ada7",
+            "#f2cc8f",
+            "#81b29a"
+        ]
+    },
+    {
+        "id": "ocean",
+        "name": "海洋深蓝",
+        "description": "深邃宁静的海洋色调",
+        "backgroundColor": "#1e3a8a",
+        "textColor": "#ffffff",
+        "pointerColor": "#fbbf24",
+        "colors": [
+            "#1e3a8a",
+            "#1e40af",
+            "#2563eb",
+            "#3b82f6",
+            "#60a5fa",
+            "#93c5fd",
+            "#0284c7",
+            "#0891b2"
+        ]
+    },
+    {
+        "id": "forest",
+        "name": "森林绿意",
+        "description": "清新自然的森林色彩",
+        "backgroundColor": "#14532d",
+        "textColor": "#ffffff",
+        "pointerColor": "#facc15",
+        "colors": [
+            "#14532d",
+            "#166534",
+            "#15803d",
+            "#16a34a",
+            "#22c55e",
+            "#4ade80",
+            "#84cc16",
+            "#a3e635"
+        ]
+    },
+    {
+        "id": "sunset",
+        "name": "夕阳余晖",
+        "description": "温暖的夕阳渐变色彩",
+        "backgroundColor": "#431407",
+        "textColor": "#ffffff",
+        "pointerColor": "#fde047",
+        "colors": [
+            "#dc2626",
+            "#ea580c",
+            "#f97316",
+            "#fb923c",
+            "#fbbf24",
+            "#fde047",
+            "#fef08a",
+            "#fef3c7"
+        ]
+    },
+    {
+        "id": "candy",
+        "name": "糖果世界",
+        "description": "活泼可爱的糖果色彩",
+        "backgroundColor": "#be185d",
+        "textColor": "#ffffff",
+        "pointerColor": "#10b981",
+        "colors": [
+            "#ec4899",
+            "#f472b6",
+            "#f9a8d4",
+            "#fbcfe8",
+            "#a78bfa",
+            "#c4b5fd",
+            "#ddd6fe",
+            "#ede9fe"
+        ]
+    }
+]

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>转盘应用测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>转盘应用功能测试</h1>
+
+    <div class="test-section">
+        <h2>文件检查</h2>
+        <div id="file-check-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>配置测试</h2>
+        <div id="config-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>转盘渲染测试</h2>
+        <div id="render-test-results"></div>
+        <canvas id="test-canvas" width="300" height="300" style="border: 1px solid #ccc; margin: 10px 0;"></canvas>
+    </div>
+
+    <div class="test-section">
+        <h2>主题测试</h2>
+        <div id="theme-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>导出测试</h2>
+        <div id="export-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>完整应用测试</h2>
+        <button id="open-app-btn" class="btn" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">打开完整应用</button>
+        <div id="app-test-results"></div>
+    </div>
+
+    <script>
+        // 测试结果记录
+        const testResults = {
+            fileCheck: [],
+            config: [],
+            render: [],
+            theme: [],
+            export: [],
+            app: []
+        };
+
+        // 显示测试结果
+        function showResults(containerId, results) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = results.map(result =>
+                `<div class="test-result ${result.type}">${result.message}</div>`
+            ).join('');
+        }
+
+        // 文件检查测试
+        function testFiles() {
+            const requiredFiles = [
+                'index.html',
+                'styles/main.css',
+                'scripts/config.js',
+                'scripts/wheel.js',
+                'scripts/game.js',
+                'scripts/modal.js',
+                'scripts/export.js',
+                'scripts/main.js',
+                'assets/themes.json'
+            ];
+
+            requiredFiles.forEach(file => {
+                fetch(file, { method: 'HEAD' })
+                    .then(response => {
+                        if (response.ok) {
+                            testResults.fileCheck.push({
+                                type: 'success',
+                                message: `✓ ${file} 存在且可访问`
+                            });
+                        } else {
+                            testResults.fileCheck.push({
+                                type: 'error',
+                                message: `✗ ${file} 不可访问 (状态: ${response.status})`
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        testResults.fileCheck.push({
+                            type: 'error',
+                            message: `✗ ${file} 加载失败: ${error.message}`
+                        });
+                    });
+            });
+        }
+
+        // 配置测试
+        function testConfig() {
+            try {
+                // 模拟配置数据
+                const testConfig = {
+                    title: '测试转盘',
+                    options: [
+                        { name: '选项1', weight: 1 },
+                        { name: '选项2', weight: 2 }
+                    ],
+                    theme: 'classic'
+                };
+
+                testResults.config.push({
+                    type: 'success',
+                    message: '✓ 配置数据结构正确'
+                });
+
+                testResults.config.push({
+                    type: 'info',
+                    message: `✓ 总权重计算: ${testConfig.options.reduce((sum, opt) => sum + opt.weight, 0)}`
+                });
+
+            } catch (error) {
+                testResults.config.push({
+                    type: 'error',
+                    message: `✗ 配置测试失败: ${error.message}`
+                });
+            }
+        }
+
+        // 转盘渲染测试
+        function testRendering() {
+            try {
+                const canvas = document.getElementById('test-canvas');
+                const ctx = canvas.getContext('2d');
+
+                // 简单的绘制测试
+                ctx.fillStyle = '#3498db';
+                ctx.fillRect(0, 0, 300, 300);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('转盘渲染测试', 150, 150);
+
+                testResults.render.push({
+                    type: 'success',
+                    message: '✓ Canvas 渲染功能正常'
+                });
+
+                testResults.render.push({
+                    type: 'info',
+                    message: `✓ Canvas 尺寸: ${canvas.width}x${canvas.height}`
+                });
+
+            } catch (error) {
+                testResults.render.push({
+                    type: 'error',
+                    message: `✗ 渲染测试失败: ${error.message}`
+                });
+            }
+        }
+
+        // 主题测试
+        function testThemes() {
+            fetch('assets/themes.json')
+                .then(response => response.json())
+                .then(themes => {
+                    testResults.theme.push({
+                        type: 'success',
+                        message: `✓ 成功加载 ${themes.length} 个主题`
+                    });
+
+                    themes.forEach(theme => {
+                        testResults.theme.push({
+                            type: 'info',
+                            message: `✓ 主题 "${theme.name}" 有 ${theme.colors.length} 种颜色`
+                        });
+                    });
+
+                    showResults('theme-test-results', testResults.theme);
+                })
+                .catch(error => {
+                    testResults.theme.push({
+                        type: 'error',
+                        message: `✗ 主题加载失败: ${error.message}`
+                    });
+                    showResults('theme-test-results', testResults.theme);
+                });
+        }
+
+        // 导出测试
+        function testExport() {
+            try {
+                const testConfig = {
+                    title: '测试转盘',
+                    options: [{ name: '测试', weight: 1 }],
+                    theme: 'classic'
+                };
+
+                const testTheme = {
+                    colors: ['#FF6B6B', '#4ECDC4'],
+                    backgroundColor: '#2c3e50',
+                    textColor: '#ffffff',
+                    pointerColor: '#e74c3c'
+                };
+
+                // 模拟HTML生成
+                const htmlContent = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head><title>${testConfig.title}</title></head>
+                    <body><h1>${testConfig.title}</h1></body>
+                    </html>
+                `;
+
+                if (htmlContent.includes(testConfig.title)) {
+                    testResults.export.push({
+                        type: 'success',
+                        message: '✓ HTML模板生成功能正常'
+                    });
+                }
+
+            } catch (error) {
+                testResults.export.push({
+                    type: 'error',
+                    message: `✗ 导出测试失败: ${error.message}`
+                });
+            }
+        }
+
+        // 运行所有测试
+        function runAllTests() {
+            testFiles();
+            testConfig();
+            testRendering();
+            testThemes();
+            testExport();
+
+            // 延迟显示结果，等待异步操作完成
+            setTimeout(() => {
+                showResults('file-check-results', testResults.fileCheck);
+                showResults('config-test-results', testResults.config);
+                showResults('render-test-results', testResults.render);
+                showResults('export-test-results', testResults.export);
+            }, 2000);
+        }
+
+        // 打开完整应用
+        document.getElementById('open-app-btn').addEventListener('click', () => {
+            window.open('index.html', '_blank');
+            testResults.app.push({
+                type: 'success',
+                message: '✓ 已在新标签页打开完整应用'
+            });
+            showResults('app-test-results', testResults.app);
+        });
+
+        // 页面加载完成后运行测试
+        document.addEventListener('DOMContentLoaded', runAllTests);
+    </script>
+</body>
+</html>

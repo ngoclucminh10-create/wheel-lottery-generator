@@ -1,0 +1,129 @@
+uid=1_0 RootWebArea "自定义转盘生成器" url="file:///D:/CodeProjects/wheel-lottery1226/index.html"
+  uid=1_1 ignored
+    uid=1_2 ignored
+      uid=1_3 ignored
+        uid=1_4 banner
+          uid=1_5 heading "转盘生成器" level="1"
+            uid=1_6 StaticText "转盘生成器"
+              uid=1_7 InlineTextBox "转盘生成器"
+          uid=1_8 paragraph
+            uid=1_9 StaticText "创建你自己的幸运转盘游戏"
+              uid=1_10 InlineTextBox "创建你自己的幸运转盘游戏"
+        uid=1_11 main
+          uid=1_12 generic
+            uid=1_13 heading "基本设置" level="2"
+              uid=1_14 StaticText "基本设置"
+                uid=1_15 InlineTextBox "基本设置"
+            uid=1_16 ignored
+              uid=1_17 LabelText
+                uid=1_18 StaticText "转盘标题"
+                  uid=1_19 InlineTextBox "转盘标题"
+              uid=1_20 textbox "转盘标题"
+                uid=1_21 ignored
+                uid=1_22 generic
+          uid=1_23 generic
+            uid=1_24 heading "选项与权重" level="2"
+              uid=1_25 StaticText "选项与权重"
+                uid=1_26 InlineTextBox "选项与权重"
+            uid=1_27 generic
+              uid=1_28 ignored
+                uid=1_29 ignored
+                  uid=1_30 StaticText "1"
+                    uid=1_31 InlineTextBox "1"
+                uid=1_32 textbox "输入选项名称" value="选项1"
+                  uid=1_33 ignored
+                  uid=1_34 generic
+                    uid=1_35 StaticText "选项1"
+                      uid=1_36 InlineTextBox "选项1"
+                uid=1_37 spinbutton "权重" value="1" valuemax="999" valuemin="1" valuetext="1"
+                  uid=1_38 ignored
+                  uid=1_39 ignored
+                    uid=1_40 generic
+                      uid=1_41 StaticText "1"
+                        uid=1_42 InlineTextBox "1"
+                uid=1_43 button "删除"
+                  uid=1_44 StaticText "删除"
+                    uid=1_45 InlineTextBox "删除"
+              uid=1_46 ignored
+                uid=1_47 ignored
+                  uid=1_48 StaticText "2"
+                    uid=1_49 InlineTextBox "2"
+                uid=1_50 textbox "输入选项名称" value="选项2"
+                  uid=1_51 ignored
+                  uid=1_52 generic
+                    uid=1_53 StaticText "选项2"
+                      uid=1_54 InlineTextBox "选项2"
+                uid=1_55 spinbutton "权重" value="1" valuemax="999" valuemin="1" valuetext="1"
+                  uid=1_56 ignored
+                  uid=1_57 ignored
+                    uid=1_58 generic
+                      uid=1_59 StaticText "1"
+                        uid=1_60 InlineTextBox "1"
+                uid=1_61 button "删除"
+                  uid=1_62 StaticText "删除"
+                    uid=1_63 InlineTextBox "删除"
+            uid=1_64 ignored
+              uid=1_65 button "添加选项"
+                uid=1_66 StaticText "添加选项"
+                  uid=1_67 InlineTextBox "添加选项"
+              uid=1_68 button "平均权重"
+                uid=1_69 StaticText "平均权重"
+                  uid=1_70 InlineTextBox "平均权重"
+          uid=1_71 generic
+            uid=1_72 heading "外观主题" level="2"
+              uid=1_73 StaticText "外观主题"
+                uid=1_74 InlineTextBox "外观主题"
+            uid=1_75 ignored
+              uid=1_76 LabelText
+                uid=1_77 StaticText "选择主题"
+                  uid=1_78 InlineTextBox "选择主题"
+              uid=1_79 combobox "选择主题" expandable haspopup="menu" value="经典红黄"
+                uid=1_80 MenuListPopup
+                  uid=1_81 option "经典红黄" selectable selected value="经典红黄"
+                  uid=1_82 option "冷淡极简" selectable value="冷淡极简"
+                  uid=1_83 option "赛博霓虹" selectable value="赛博霓虹"
+                  uid=1_84 option "马卡龙" selectable value="马卡龙"
+                  uid=1_85 option "海洋深蓝" selectable value="海洋深蓝"
+                  uid=1_86 option "森林绿意" selectable value="森林绿意"
+                  uid=1_87 option "夕阳余晖" selectable value="夕阳余晖"
+                  uid=1_88 option "糖果世界" selectable value="糖果世界"
+              uid=1_89 generic
+                uid=1_90 generic
+                  uid=1_91 StaticText "传统转盘的经典配色"
+                    uid=1_92 InlineTextBox "传统转盘的经典配色"
+                uid=1_93 generic
+                  uid=1_94 generic
+                    uid=1_95 StaticText "#FF6B6B"
+                      uid=1_96 InlineTextBox "#FF6B6B"
+                uid=1_97 generic
+                  uid=1_98 generic
+                    uid=1_99 StaticText "#4ECDC4"
+                      uid=1_100 InlineTextBox "#4ECDC4"
+                uid=1_101 generic
+                  uid=1_102 generic
+                    uid=1_103 StaticText "#45B7D1"
+                      uid=1_104 InlineTextBox "#45B7D1"
+                uid=1_105 generic
+                  uid=1_106 generic
+                    uid=1_107 StaticText "#96CEB4"
+                      uid=1_108 InlineTextBox "#96CEB4"
+                uid=1_109 generic
+                  uid=1_110 generic
+                    uid=1_111 StaticText "#FFEAA7"
+                      uid=1_112 InlineTextBox "#FFEAA7"
+                uid=1_113 generic
+                  uid=1_114 generic
+                    uid=1_115 StaticText "#DDA0DD"
+                      uid=1_116 InlineTextBox "#DDA0DD"
+                uid=1_117 generic
+                  uid=1_118 generic
+                    uid=1_119 StaticText "#98D8C8"
+                      uid=1_120 InlineTextBox "#98D8C8"
+                uid=1_121 generic
+                  uid=1_122 generic
+                    uid=1_123 StaticText "#FFB6C1"
+                      uid=1_124 InlineTextBox "#FFB6C1"
+          uid=1_125 generic
+            uid=1_126 button "生成转盘"
+              uid=1_127 StaticText "生成转盘"
+                uid=1_128 InlineTextBox "生成转盘"

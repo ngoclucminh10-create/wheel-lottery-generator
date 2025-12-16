@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义转盘生成器</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">转盘生成器</h1>
+            <p class="subtitle">创建你自己的幸运转盘游戏</p>
+        </header>
+
+        <main class="main-content">
+            <section class="config-section">
+                <h2>基本设置</h2>
+                <div class="form-group">
+                    <label for="wheel-title">转盘标题</label>
+                    <input type="text" id="wheel-title" placeholder="例如：周末去哪玩" maxlength="50">
+                </div>
+            </section>
+
+            <section class="config-section">
+                <h2>选项与权重</h2>
+                <div id="options-container" class="options-container">
+                    <!-- 动态生成的选项将插入这里 -->
+                </div>
+                <div class="options-controls">
+                    <button id="add-option" class="btn btn-secondary">添加选项</button>
+                    <button id="average-weights" class="btn btn-outline">平均权重</button>
+                </div>
+            </section>
+
+            <section class="config-section">
+                <h2>外观主题</h2>
+                <div class="form-group">
+                    <label for="theme-select">选择主题</label>
+                    <select id="theme-select">
+                        <!-- 主题选项将通过JS动态加载 -->
+                    </select>
+                    <div id="theme-preview" class="theme-preview">
+                        <!-- 主题预览 -->
+                    </div>
+                </div>
+            </section>
+
+            <div class="generate-section">
+                <button id="generate-wheel" class="btn btn-primary btn-large">生成转盘</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- 预览模态窗口 -->
+    <div id="preview-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">转盘预览</h2>
+                <button id="close-modal" class="btn-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-container">
+                    <h3 id="game-title" class="game-title"></h3>
+                    <div class="wheel-container">
+                        <canvas id="wheel-canvas"></canvas>
+                        <div class="wheel-pointer"></div>
+                    </div>
+                    <div class="game-controls">
+                        <button id="spin-button" class="btn btn-primary btn-large">开始</button>
+                    </div>
+                    <div class="game-actions">
+                        <button id="save-button" class="btn btn-success">保存到本地</button>
+                        <button id="close-preview" class="btn btn-secondary">关闭预览</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果弹窗 -->
+    <div id="result-modal" class="result-modal hidden">
+        <div class="result-content">
+            <h3>恭喜！结果是：</h3>
+            <p id="result-text" class="result-text"></p>
+            <button id="play-again" class="btn btn-primary">再玩一次</button>
+        </div>
+    </div>
+
+    <!-- 加载脚本 -->
+    <script src="scripts/config.js"></script>
+    <script src="scripts/wheel.js"></script>
+    <script src="scripts/game.js"></script>
+    <script src="scripts/modal.js"></script>
+    <script src="scripts/export.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
