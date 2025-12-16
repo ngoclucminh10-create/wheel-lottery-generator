@@ -1,0 +1,20 @@
+# 排除调试和临时文件
+*.json
+!assets/themes.json
+
+# 排除开发文件
+.claude/
+CLAUDE.md
+
+# 排除临时HTML文件
+test.html
+
+# 排除系统文件
+.DS_Store
+Thumbs.db
+
+# 排除编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
